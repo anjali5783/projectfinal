@@ -7,8 +7,15 @@ const Home = () => {
   const [data, setData] = useState([]);
   const navigate = useNavigate();
 
-  const fetchData = () => {
-    axios.get("http://localhost:3001/view").then((res) => setData(res.data));
+  const fetchData = async () => {
+    try {
+      console.log("🔄 Fetching data...");
+      const res = await axios.get("http://localhost:3001/view");
+      console.log("✅ Got", res.data.length, "employees");
+      setData(res.data);
+    } catch (error) {
+      console.error("❌ Error:", error.message);
+    }
   };
 
   useEffect(() => {
@@ -18,6 +25,8 @@ const Home = () => {
   const deleteData = (id) => {
     axios.delete("http://localhost:3001/delete/" + id).then(fetchData);
   };
+
+  window.refreshHomeData = fetchData;
 
   return (
     <Grid container spacing={4} sx={{ padding: 5 }}>
